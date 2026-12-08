@@ -1,1 +1,134 @@
-// @todo: стили меню / навигации
+// Стили секции меню (sec-menu): логотип, навигация и кнопка «download cv».
+// Токены берём из _variables.scss — партиал начинается с @use 'variables';
+@use 'variables';
+
+.sec-menu {
+  width: 100%;
+  background-color: variables.$color-bg;
+
+  &__inner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: variables.$container-width;
+    min-height: 66px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  // Логотип: круг + текст «Hammad» («Ha» — белая, «mmad» — акцентная)
+  &__logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: none;
+    width: 174px;
+    height: 66px;
+    font-family: variables.$font-base;
+    text-decoration: none;
+  }
+
+  &__logo-mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background-color: variables.$color-primary;
+  }
+
+  &__logo-text {
+    position: relative;
+    margin-left: 22px;
+    font-size: variables.$font-size-logo;
+    font-weight: variables.$font-weight-regular;
+    line-height: 1;
+    color: variables.$color-primary;
+  }
+
+  &__logo-accent {
+    font-weight: variables.$font-weight-bold;
+    color: variables.$color-on-primary;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    flex: none;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-block;
+    padding: 11px 19px;
+    color: variables.$color-text;
+    font-family: variables.$font-base;
+    font-size: variables.$font-size-base;
+    font-weight: variables.$font-weight-medium;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: variables.$color-primary;
+    }
+
+    // Активный пункт: подчёркивание акцентным цветом под текстом ссылки
+    &--active::after {
+      content: '';
+      position: absolute;
+      right: 19px;
+      bottom: 0;
+      left: 19px;
+      height: 2px;
+      background-color: variables.$color-primary;
+    }
+  }
+
+  &__cta {
+    flex: none;
+    padding: 11px 19px;
+    border-radius: 10px;
+    background-color: variables.$color-primary;
+    color: variables.$color-on-primary;
+    font-family: variables.$font-base;
+    font-size: variables.$font-size-base;
+    font-weight: variables.$font-weight-medium;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+// Базовая адаптивность: на узких экранах пункты переносятся по строкам.
+// Полноценное «бургер»-меню требует JS и выходит за рамки этой секции.
+@media (max-width: 900px) {
+  .sec-menu {
+    &__inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    &__list {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+}
