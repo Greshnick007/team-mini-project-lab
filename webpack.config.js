@@ -5,7 +5,7 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 // Имя репозитория GitHub Pages (base path).
 // Замените, если репозиторий называется иначе.
-const BASE_PATH = '/team-landing/';
+const BASE_PATH = '/team-mini-project-lab/';
 
 module.exports = (env, argv) => {
   const isProduction = argv.mode === 'production';
