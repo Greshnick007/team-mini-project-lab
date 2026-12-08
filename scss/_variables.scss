@@ -1,7 +1,19 @@
-// Глобальные переменные проекта (цвета, отступы, типографика).
-// Пример — замените на реальные значения при реализации макета.
-$color-primary: #2563eb;
-$color-text: #1f2937;
-$color-bg: #ffffff;
+// Глобальные переменные проекта — дизайн-токены (цвета, типографика, контейнер).
+// Значения взяты из макета Pixso (узел 7:6, секция «menu»).
+
+// --- Цвета ---
+$color-primary: #9024b6;    // акцент: логотип, активный пункт, кнопка «download cv»
+$color-text: #000000;       // основной текст: навигация и логотип
+$color-bg: #ffffff;         // фон секции
+$color-on-primary: #ffffff; // текст поверх акцента: кнопка, «Ha» в логотипе
+
+// --- Типографика ---
+$font-base: 'Poppins', system-ui, sans-serif;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-size-base: 16px;      // пункты навигации и кнопка
+$font-size-logo: 32px;      // текст логотипа
+
+// --- Контейнер ---
 $container-width: 1200px;
-$font-base: 'Inter', system-ui, sans-serif;
