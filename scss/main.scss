@@ -1,0 +1,8 @@
+// Подключение секционных файлов SCSS.
+// @use загружает партиал и его CSS ровно один раз
+// (заменяет устаревший @import в Dart Sass).
+@use 'variables';
+@use 'fonts';
+@use 'header';
+@use 'menu';
+@use 'footer';
